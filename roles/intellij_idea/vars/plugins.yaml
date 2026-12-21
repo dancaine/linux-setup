@@ -1,0 +1,10 @@
+---
+intellij_idea_plugins:
+  - com.github.copilot
+  - com.redhat.devtools.intellij.quarkus
+  - com.redhat.devtools.intellij.telemetry
+  - com.redhat.devtools.lsp4ij
+  - Docker
+  - google-java-format
+  - org.intellij.plugins.hcl
+  - org.jetbrains.plugins.github

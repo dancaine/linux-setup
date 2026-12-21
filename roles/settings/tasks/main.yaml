@@ -1,0 +1,39 @@
+---
+- name: Update logind.conf
+  ansible.builtin.include_tasks: logind_conf.yaml
+
+- name: Update app layout
+  ansible.builtin.include_tasks: app_layout.yaml
+
+- name: Update mutter settings
+  ansible.builtin.include_tasks: mutter.yaml
+
+- name: Update desktop interface settings
+  ansible.builtin.include_tasks: desktop_interface.yaml
+
+- name: Include backgrounds directory
+  ansible.builtin.include_tasks: wallpaper.yaml
+
+- name: Update touchpad settings
+  ansible.builtin.include_tasks: touchpad.yaml
+
+- name: Disable wellbeing
+  ansible.builtin.include_tasks: wellbeing.yaml
+
+- name: Enable night light
+  ansible.builtin.include_tasks: night_light.yaml
+
+- name: Update window manager settings
+  ansible.builtin.include_tasks: wm.yaml
+
+- name: Update search provider settings
+  ansible.builtin.include_tasks: search_providers.yaml
+
+- name: Update power saving settings
+  ansible.builtin.include_tasks: power_saving.yaml
+
+- name: Update locale settings
+  ansible.builtin.include_tasks: locale.yaml
+
+- name: Disable software center updates
+  ansible.builtin.include_tasks: software_updates.yaml

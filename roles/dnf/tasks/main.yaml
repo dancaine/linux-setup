@@ -1,0 +1,11 @@
+---
+- name: Log installing packages
+  ansible.builtin.debug:
+    msg: "{{ dnf_packages }}"
+
+- name: Install DNF packages
+  ansible.builtin.dnf:
+    name: "{{ dnf_packages }}"
+    state: present
+  become: true
+  when: (dnf_packages | default([])) | length > 0

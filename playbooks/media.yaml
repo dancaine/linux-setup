@@ -1,0 +1,8 @@
+---
+- name: Media tools installation
+  hosts: laptop
+  vars_files:
+    - ../group_vars/media.yaml
+  roles:
+    - role: flatpak
+      flatpak_packages: "{{ flatpak_packages_media }}"

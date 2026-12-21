@@ -1,0 +1,9 @@
+---
+- name: Alternative softwares
+  hosts: laptop
+  roles:
+    # - chromium_flatpak
+    - google_chrome
+    # - google_chrome_flatpak
+    # - microsoft_edge_flatpak
+    - virtualbox

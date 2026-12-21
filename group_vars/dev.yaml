@@ -1,0 +1,24 @@
+---
+dnf_packages_dev:
+  # java
+  - java-25-openjdk-devel
+  - java-25-openjdk-javadoc
+  - java-25-openjdk-src
+  - java-25-openjdk-jmods
+  - maven
+
+  # javascript
+  - nodejs
+  - nodejs-npm
+  - pnpm
+
+  # python
+  - uv
+
+  # database client
+  - postgresql
+
+flatpak_packages_dev:
+  - com.getpostman.Postman
+  - com.mongodb.Compass
+  - org.pgadmin.pgadmin4
