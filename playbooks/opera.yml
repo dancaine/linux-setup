@@ -27,7 +27,7 @@
 
     - name: Add Opera APT repository
       ansible.builtin.apt_repository:
-        repo: "deb [signed-by=/usr/share/keyrings/opera-archive-keyring.gpg] https://deb.opera.com/opera-stable"
+        repo: "deb [signed-by=/usr/share/keyrings/opera-archive-keyring.gpg] https://deb.opera.com/opera-stable/"
         filename: opera-stable
         state: present
 
