@@ -1,6 +1,6 @@
-# Fedora Setup
+# Debian Setup
 
-_Automated set up of Fedora Workstation and Fedora Server using Ansible_
+_Automated set up of Debian Workstation using Ansible_
 
 ![Workstation](https://img.shields.io/badge/Workstation-44-blue)
 [![Ansible Lint](https://img.shields.io/github/actions/workflow/status/zbhavyai/fedora-setup/ansible-lint.yaml?label=Ansible%20Lint)](https://github.com/zbhavyai/fedora-setup/actions/workflows/ansible-lint.yaml)
