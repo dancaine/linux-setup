@@ -18,6 +18,7 @@
           - kate
           - yakuake
           - nextcloud-desktop
+          - qimgv
         state: present
 
     - name: Clean up unused dependencies
