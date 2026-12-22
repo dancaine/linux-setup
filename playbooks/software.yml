@@ -17,7 +17,7 @@
           - vlc
           - kate
           - yakuake
-         # - fail2ban
+          - nextcloud-client
         state: present
 
     - name: Clean up unused dependencies
