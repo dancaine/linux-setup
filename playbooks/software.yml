@@ -14,9 +14,9 @@
       ansible.builtin.apt:
         name:
           - thunderbird
-         # - certbot
-         # - python3-certbot-nginx
-         # - ufw
+          - vlc
+          - kate
+          - yakuake
          # - fail2ban
         state: present
 
