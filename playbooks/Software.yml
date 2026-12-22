@@ -1,9 +1,22 @@
 ---
-- name: Alternative softwares
-  hosts: laptop
-  roles:
-    # - chromium_flatpak
-    - google_chrome
-    # - google_chrome_flatpak
-    # - microsoft_edge_flatpak
-    - virtualbox
+- name: Install software on Debian
+  hosts: all
+  become: true
+  tasks:
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Install required packages
+      ansible.builtin.apt:
+        name:
+          - chrome
+         # - certbot
+         # - python3-certbot-nginx
+         # - ufw
+         # - fail2ban
+        state: present
+
+    - name: Clean up unused dependencies
+      ansible.builtin.apt:
+        autoremove: true
