@@ -17,7 +17,7 @@
           - vlc
           - kate
           - yakuake
-          - nextcloud-client
+          - nextcloud
         state: present
 
     - name: Clean up unused dependencies
