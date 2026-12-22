@@ -8,6 +8,7 @@
         update_cache: true
 
     - name: Install required packages
+      become: true
       ansible.builtin.apt:
         name:
           - chrome
