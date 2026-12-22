@@ -24,7 +24,7 @@
           - syncthing
           - syncthingtray
           - syncthingtray-kde-plasma
-
+          - remmina
         state: present
 
     - name: Clean up unused dependencies
