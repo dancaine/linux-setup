@@ -1,6 +1,6 @@
 ---
 - name: Install Opera browser on Debian
-  hosts: debian_hosts
+  hosts: all
   become: true
 
   tasks:
