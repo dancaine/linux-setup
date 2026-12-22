@@ -1,0 +1,32 @@
+---
+- name: Install Vivaldi browser on Debian
+  hosts: all
+  become: true
+  become_method: sudo
+  become_user: root
+
+  tasks:
+    - name: Download Vivaldi signing key
+      ansible.builtin.get_url:
+        url: https://repo.vivaldi.com/archive/linux_signing_key.pub
+        dest: /tmp/vivaldi_linux_signing_key.pub
+        mode: "0644"
+
+    - name: Dearmor Vivaldi signing key
+      ansible.builtin.command:
+        cmd: gpg --dearmor -o /usr/share/keyrings/vivaldi.gpg /tmp/vivaldi_linux_signing_key.pub
+        creates: /usr/share/keyrings/vivaldi.gpg
+
+    - name: Add Vivaldi APT repository
+      ansible.builtin.apt_repository:
+        repo: "deb [signed-by=/usr/share/keyrings/vivaldi.gpg] https://repo.vivaldi.com/archive/deb/ stable main"
+        filename: vivaldi
+        state: present
+
+    - name: Install Vivaldi browser
+      ansible.builtin.apt:
+        name: vivaldi-stable
+        state: present
+        update_cache: true
+
+
