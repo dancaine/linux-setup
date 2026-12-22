@@ -19,6 +19,7 @@
           - yakuake
           - nextcloud-desktop
           - qimgv
+          - smplayer
         state: present
 
     - name: Clean up unused dependencies
