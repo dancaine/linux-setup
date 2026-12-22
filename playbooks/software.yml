@@ -2,15 +2,18 @@
 - name: Install software on Debian
   hosts: all
   become: true
+  become_method: sudo
+  become_user: root
+
   tasks:
-#    - name: Update apt cache
-#      ansible.builtin.apt:
-#        update_cache: true
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
 
     - name: Install required packages
       ansible.builtin.apt:
         name:
-          - chrome
+          - thunderbird
          # - certbot
          # - python3-certbot-nginx
          # - ufw
