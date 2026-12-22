@@ -20,6 +20,11 @@
           - nextcloud-desktop
           - qimgv
           - smplayer
+          - notepadqq
+          - syncthing
+          - syncthingtray
+          - syncthingtray-kde-plasma
+
         state: present
 
     - name: Clean up unused dependencies
