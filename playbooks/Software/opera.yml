@@ -1,0 +1,36 @@
+---
+- name: Install Opera browser on Debian
+  hosts: debian_hosts
+  become: true
+
+  tasks:
+    - name: Install prerequisites for APT repositories
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - gnupg
+        state: present
+        update_cache: true
+
+    - name: Download Opera GPG key
+      ansible.builtin.get_url:
+        url: https://deb.opera.com/archive.key
+        dest: /tmp/opera-archive.key
+        mode: "0644"
+
+    - name: Dearmor Opera GPG key into keyrings directory
+      ansible.builtin.command:
+        cmd: gpg --dearmor -o /usr/share/keyrings/opera-archive-keyring.gpg /tmp/opera-archive.key
+        creates: /usr/share/keyrings/opera-archive-keyring.gpg
+
+    - name: Add Opera APT repository
+      ansible.builtin.apt_repository:
+        repo: "deb [signed-by=/usr/share/keyrings/opera-archive-keyring.gpg] https://opera.com stable non-free"
+        filename: opera-stable
+        state: present
+
+    - name: Install Opera Stable
+      ansible.builtin.apt:
+        name: opera-stable
+        state: present
+        update_cache: true
